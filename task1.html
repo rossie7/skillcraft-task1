@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>University Landing Page</title>
+  <link rel="preconnect" href="https://fonts.gstatic.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@300;400;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ========== RESET / GLOBAL ========== */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    html {
+      scroll-behavior: smooth;
+    }
+    body {
+      font-family: 'Open Sans', sans-serif;
+      line-height: 1.6;
+      color: #333;
+    }
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    /* ========== NAVBAR ========== */
+    .navbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      background: rgba(255, 255, 255, 0.9);
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+      z-index: 1000;
+    }
+    .navbar-container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 1rem;
+    }
+    .navbar-brand {
+      font-size: 1.5rem;
+      font-weight: 600;
+      color: #0056b3;
+    }
+    .navbar-menu {
+      display: flex;
+      gap: 1.5rem;
+    }
+    .navbar-menu a {
+      font-weight: 500;
+      padding: 0.5rem;
+      transition: color 0.3s;
+    }
+    .navbar-menu a:hover {
+      color: #0056b3;
+    }
+
+    .navbar-toggle {
+      display: none;
+      cursor: pointer;
+      font-size: 1.5rem;
+    }
+
+    /* ========== HERO SECTION ========== */
+    .hero {
+      position: relative;
+      width: 100%;
+      height: 90vh;
+      background: url('https://source.unsplash.com/1600x900/?university,students') center/cover no-repeat;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      color: #fff;
+    }
+    .hero::after {
+      content: '';
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: rgba(0,0,0,0.5);
+      z-index: 1;
+    }
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 800px;
+      padding: 0 1rem;
+    }
+    .hero-content h1 {
+      font-size: 2.8rem;
+      margin-bottom: 1rem;
+    }
+    .hero-content p {
+      font-size: 1.2rem;
+      margin-bottom: 2rem;
+    }
+    .hero-content .btn {
+      display: inline-block;
+      background: #0056b3;
+      color: #fff;
+      padding: 0.75rem 1.5rem;
+      border-radius: 5px;
+      font-size: 1rem;
+      transition: background 0.3s;
+    }
+    .hero-content .btn:hover {
+      background: #003f7f;
+    }
+
+    /* ========== SECTIONS ========== */
+    section {
+      padding: 4rem 1rem;
+    }
+    .section-title {
+      text-align: center;
+      margin-bottom: 2rem;
+      font-size: 2rem;
+      color: #0056b3;
+      position: relative;
+    }
+    .section-title::after {
+      content: '';
+      width: 60px;
+      height: 3px;
+      background: #0056b3;
+      margin: 0.5rem auto;
+      display: block;
+    }
+
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    /* ========== ABOUT ========== */
+    .about {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 2rem;
+      align-items: center;
+    }
+    .about img {
+      border-radius: 8px;
+    }
+    .about-text {
+      font-size: 1rem;
+    }
+
+    /* ========== PROGRAMS / COURSES ========== */
+    .programs {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.5rem;
+    }
+    .program-card {
+      background: #fff;
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      overflow: hidden;
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+    .program-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    }
+    .program-card img {
+      height: 180px;
+      object-fit: cover;
+    }
+    .program-card-content {
+      padding: 1rem;
+    }
+    .program-card-content h3 {
+      margin-bottom: 0.5rem;
+      color: #0056b3;
+    }
+    .program-card-content p {
+      font-size: 0.95rem;
+      margin-bottom: 1rem;
+    }
+    .program-card-content .btn {
+      font-size: 0.9rem;
+      padding: 0.5rem 1rem;
+    }
+
+    /* ========== FACULTY / TEAM ========== */
+    .team {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 2rem;
+    }
+    .team-member {
+      text-align: center;
+    }
+    .team-member img {
+      width: 150px;
+      height: 150px;
+      object-fit: cover;
+      border-radius: 50%;
+      margin-bottom: 1rem;
+    }
+    .team-member h4 {
+      margin-bottom: 0.5rem;
+    }
+    .team-member p {
+      font-size: 0.9rem;
+      color: #666;
+    }
+
+    /* ========== TESTIMONIALS ========== */
+    .testimonials {
+      position: relative;
+    }
+    .testimonial-slider {
+      display: flex;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      gap: 1rem;
+      padding-bottom: 1rem;
+    }
+    .testimonial {
+      flex: 0 0 300px;
+      background: #f9f9f9;
+      border-radius: 8px;
+      padding: 1.5rem;
+      scroll-snap-align: center;
+    }
+    .testimonial p {
+      font-style: italic;
+      margin-bottom: 1rem;
+    }
+    .testimonial h5 {
+      font-weight: 600;
+      text-align: right;
+      color: #0056b3;
+    }
+
+    /* ========== CONTACT / FORM ========== */
+    .contact {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+    }
+    .contact-form {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+    .contact-form input,
+    .contact-form textarea {
+      padding: 0.75rem;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+      font-size: 1rem;
+      resize: vertical;
+    }
+    .contact-form button {
+      width: fit-content;
+      background: #0056b3;
+      color: #fff;
+      padding: 0.75rem 1.5rem;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+    .contact-form button:hover {
+      background: #003f7f;
+    }
+    .contact-info {
+      font-size: 1rem;
+      line-height: 1.8;
+    }
+
+    /* ========== FOOTER ========== */
+    .footer {
+      background: #002d66;
+      color: #fff;
+      padding: 2rem 1rem;
+    }
+    .footer .footer-content {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2rem;
+      justify-content: space-between;
+    }
+    .footer h4 {
+      margin-bottom: 1rem;
+    }
+    .footer a {
+      color: #aad4ff;
+    }
+    .footer a:hover {
+      color: #fff;
+    }
+    .footer-bottom {
+      text-align: center;
+      margin-top: 2rem;
+      font-size: 0.9rem;
+    }
+
+    /* ========== MEDIA QUERIES ========== */
+    @media (max-width: 768px) {
+      .navbar-menu {
+        position: fixed;
+        top: 70px;
+        right: -100%;
+        background: #fff;
+        height: calc(100vh - 70px);
+        width: 200px;
+        flex-direction: column;
+        padding: 1rem;
+        transition: right 0.3s;
+        box-shadow: -2px 0 5px rgba(0,0,0,0.1);
+      }
+      .navbar-menu.open {
+        right: 0;
+      }
+      .navbar-toggle {
+        display: block;
+      }
+      .contact {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- NAVBAR -->
+  <header class="navbar">
+    <div class="navbar-container">
+      <a href="#" class="navbar-brand">My University</a>
+      <nav class="navbar-menu" id="navbar-menu">
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#programs">Programs</a>
+        <a href="#faculty">Faculty</a>
+        <a href="#testimonials">Testimonials</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <div class="navbar-toggle" id="navbar-toggle">&#9776;</div>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero" id="home">
+    <div class="hero-content">
+      <h1>Welcome to My University</h1>
+      <p>Empowering students for a brighter future. Discover programs, faculty, and innovation.</p>
+      <a href="#programs" class="btn">Explore Programs</a>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="container about">
+      <div class="about-text">
+        <h2 class="section-title">About Us</h2>
+        <p>My University is committed to offering an exceptional educational environment, blending research, innovation and community. Our mission is to foster critical thinking, inclusivity, and leadership in the global landscape.</p>
+        <p>Founded in 19XX, the university has grown into a hub for academic excellence, cutting-edge research, and community impact. Our students benefit from world-class faculty, state-of-the-art facilities, and supportive networks across disciplines.</p>
+      </div>
+      <div class="about-image">
+        <img src="https://source.unsplash.com/800x600/?university,library" alt="University campus">
+      </div>
+    </div>
+  </section>
+
+  <!-- PROGRAMS -->
+  <section id="programs">
+    <div class="container">
+      <h2 class="section-title">Programs & Courses</h2>
+      <div class="programs">
+        <!-- Program Card 1 -->
+        <div class="program-card">
+          <img src="https://source.unsplash.com/400x300/?computer,code" alt="Computer Science">
+          <div class="program-card-content">
+            <h3>Computer Science</h3>
+            <p>Explore the world of computing, algorithms, AI, and software development. Prepare for a tech-driven future.</p>
+            <a href="#" class="btn">Learn More</a>
+          </div>
+        </div>
+        <!-- Program Card 2 -->
+        <div class="program-card">
+          <img src="https://source.unsplash.com/400x300/?business,office" alt="Business Administration">
+          <div class="program-card-content">
+            <h3>Business Administration</h3>
+            <p>Study management, finance, marketing, and entrepreneurship to drive business innovations.</p>
+            <a href="#" class="btn">Learn More</a>
+          </div>
+        </div>
+        <!-- Program Card 3 -->
+        <div class="program-card">
+          <img src="https://source.unsplash.com/400x300/?biology,laboratory" alt="Biology">
+          <div class="program-card-content">
+            <h3>Biology & Life Sciences</h3>
+            <p>Delve into the life sciences, research, ecology, and biotech to understand living systems.</p>
+            <a href="#" class="btn">Learn More</a>
+          </div>
+        </div>
+        <!-- Program Card 4 -->
+        <div class="program-card">
+          <img src="https://source.unsplash.com/400x300/?architecture,design" alt="Architecture">
+          <div class="program-card-content">
+            <h3>Architecture & Design</h3>
+            <p>Design sustainable and functional spaces. Merge creativity with technical skills in architecture.</p>
+            <a href="#" class="btn">Learn More</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FACULTY / TEAM -->
+  <section id="faculty">
+    <div class="container">
+      <h2 class="section-title">Our Faculty</h2>
+      <div class="team">
+        <div class="team-member">
+          <img src="https://source.unsplash.com/200x200/?professor,teacher" alt="Prof A">
+          <h4>Prof. Alice Smith</h4>
+          <p>Department of Computer Science</p>
+        </div>
+        <div class="team-member">
+          <img src="https://source.unsplash.com/200x200/?lecturer,teacher" alt="Prof B">
+          <h4>Prof. Bob Johnson</h4>
+          <p>Department of Business</p>
+        </div>
+        <div class="team-member">
+          <img src="https://source.unsplash.com/200x200/?scientist,teacher" alt="Prof C">
+          <h4>Prof. Carol Lee</h4>
+          <p>Department of Biology</p>
+        </div>
+        <div class="team-member">
+          <img src="https://source.unsplash.com/200x200/?architect,designer" alt="Prof D">
+          <h4>Prof. David Brown</h4>
+          <p>Department of Architecture</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section id="testimonials">
+    <div class="container">
+      <h2 class="section-title">What Our Students Say</h2>
+      <div class="testimonials">
+        <div class="testimonial-slider" id="testimonial-slider">
+          <div class="testimonial">
+            <p>"My time at My University was transformative. The faculty supported me every step of the way."</p>
+            <h5>– Student A</h5>
+          </div>
+          <div class="testimonial">
+            <p>"I gained practical skills and built a network that helped in my first job right after graduation."</p>
+            <h5>– Student B</h5>
+          </div>
+          <div class="testimonial">
+            <p>"The campus environment, the facilities, and the collaborative culture made learning fun."</p>
+            <h5>– Student C</h5>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="container">
+      <h2 class="section-title">Get In Touch</h2>
+      <div class="contact">
+        <form class="contact-form" id="contact-form">
+          <input type="text" name="name" placeholder="Your Name" required />
+          <input type="email" name="email" placeholder="Your Email" required />
+          <input type="text" name="subject" placeholder="Subject" required />
+          <textarea name="message" rows="5" placeholder="Message" required></textarea>
+          <button type="submit">Send Message</button>
+        </form>
+        <div class="contact-info">
+          <h4>Contact Info</h4>
+          <p><strong>Address:</strong> 123 University Rd, City, Country</p>
+          <p><strong>Phone:</strong> +1 (234) 567-890</p>
+          <p><strong>Email:</strong> info@myuniversity.edu</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-content">
+      <div>
+        <h4>About</h4>
+        <p>My University is dedicated to creating future leaders through quality education and research.</p>
+      </div>
+      <div>
+        <h4>Quick Links</h4>
+        <a href="#home">Home</a><br />
+        <a href="#about">About</a><br />
+        <a href="#programs">Programs</a><br />
+        <a href="#contact">Contact</a>
+      </div>
+      <div>
+        <h4>Follow Us</h4>
+        <a href="#">Facebook</a><br />
+        <a href="#">Twitter</a><br />
+        <a href="#">Instagram</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      &copy; 2025 My University. All rights reserved.
+    </div>
+  </footer>
+
+  <script>
+    // === NAVBAR TOGGLE FOR MOBILE ===
+    const navbarToggle = document.getElementById('navbar-toggle');
+    const navbarMenu = document.getElementById('navbar-menu');
+    navbarToggle.addEventListener('click', () => {
+      navbarMenu.classList.toggle('open');
+    });
+
+    // Close menu when link clicked (on mobile)
+    document.querySelectorAll('.navbar-menu a').forEach(link => {
+      link.addEventListener('click', () => {
+        if (navbarMenu.classList.contains('open')) {
+          navbarMenu.classList.remove('open');
+        }
+      });
+    });
+
+    // === SIMPLE SMOOTH REVEAL ON SCROLL ===
+    const revealElements = document.querySelectorAll('section, .program-card, .team-member, .testimonial');
+    const revealObserver = new IntersectionObserver((entries, observer) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('revealed');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.1 });
+
+    revealElements.forEach(el => {
+      el.classList.add('hidden');
+      revealObserver.observe(el);
+    });
+
+    // CSS for hidden/revealed:
+    const style = document.createElement('style');
+    style.innerHTML = `
+      .hidden {
+        opacity: 0;
+        transform: translateY(20px);
+        transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+      }
+      .revealed {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    `;
+    document.head.appendChild(style);
+
+    // === CONTACT FORM SUBMIT HANDLER (dummy) ===
+    const contactForm = document.getElementById('contact-form');
+    contactForm.addEventListener('submit', function(e) {
+      e.preventDefault();
+      alert('Thank you for your message! We will get back to you soon.');
+      contactForm.reset();
+    });
+  </script>
+</body>
+</html>
